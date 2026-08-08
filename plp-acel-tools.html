@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>𝗣𝗟𝗣 𝗔𝗖𝗘𝗟 𝗧𝗢𝗢𝗟𝗦 v1.5</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #05020a;
+      --bg-mid: #0d0618;
+      --purple-dark: #1a0a2e;
+      --purple-mid: #2d1b4e;
+      --purple-glow: #a855f7;
+      --purple-bright: #c084fc;
+      --purple-neon: #e879f9;
+      --accent: #7c3aed;
+      --text-main: #f5e8ff;
+      --text-dim: #b794d4;
+      --glass: rgba(30, 15, 50, 0.55);
+      --glass-border: rgba(168, 85, 247, 0.35);
+      --shadow-glow: 0 0 40px rgba(168, 85, 247, 0.25);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg-deep);
+      color: var(--text-main);
+      min-height: 100vh;
+      position: relative;
+    }
+
+    /* Animated gradient background */
+    .bg-gradient {
+      position: fixed;
+      inset: 0;
+      background: 
+        radial-gradient(ellipse 80% 50% at 20% 40%, rgba(124, 58, 237, 0.18) 0%, transparent 50%),
+        radial-gradient(ellipse 60% 40% at 80% 20%, rgba(168, 85, 247, 0.12) 0%, transparent 45%),
+        radial-gradient(ellipse 50% 60% at 70% 80%, rgba(88, 28, 135, 0.15) 0%, transparent 50%),
+        linear-gradient(160deg, #05020a 0%, #0d0618 40%, #12081f 70%, #05020a 100%);
+      z-index: 0;
+    }
+
+    /* Floating particles */
+    .particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+    .particle {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      background: var(--purple-neon);
+      border-radius: 50%;
+      opacity: 0.4;
+      animation: float-up linear infinite;
+      box-shadow: 0 0 6px var(--purple-glow);
+    }
+    @keyframes float-up {
+      0% { transform: translateY(100vh) scale(0); opacity: 0; }
+      10% { opacity: 0.5; }
+      90% { opacity: 0.3; }
+      100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+    }
+
+    /* Noise overlay */
+    .noise {
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      opacity: 0.035;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .container {
+      position: relative;
+      z-index: 10;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 20px 16px 80px;
+    }
+
+    /* ===== TOP HEADER + CUBE ===== */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 36px;
+      flex-wrap: wrap;
+    }
+
+    .brand-left {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .version-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Orbitron', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      color: var(--purple-neon);
+      background: rgba(168, 85, 247, 0.12);
+      border: 1px solid rgba(168, 85, 247, 0.3);
+      padding: 4px 12px;
+      border-radius: 20px;
+      width: fit-content;
+    }
+    .version-badge::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      background: var(--purple-neon);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--purple-neon);
+      animation: pulse-dot 2s ease-in-out infinite;
+    }
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.8); }
+    }
+    .main-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(1.6rem, 5vw, 2.4rem);
+      font-weight: 800;
+      letter-spacing: 1px;
+      background: linear-gradient(135deg, #f0abfc 0%, #c084fc 40%, #a855f7 70%, #7c3aed 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: 0 0 40px rgba(168, 85, 247, 0.4);
+      line-height: 1.15;
+    }
+    .subtitle {
+      font-size: 13px;
+      color: var(--text-dim);
+      font-weight: 400;
+      letter-spacing: 0.5px;
+    }
+
+    /* Eye + Cube cluster */
+    .cube-cluster {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      position: relative;
+    }
+
+    .eye-wrap {
+      position: relative;
+      width: 72px;
+      height: 72px;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 
+        0 0 0 1px rgba(168, 85, 247, 0.5),
+        0 0 25px rgba(168, 85, 247, 0.35),
+        0 8px 20px rgba(0,0,0,0.5);
+      animation: eye-glow 4s ease-in-out infinite;
+    }
+    @keyframes eye-glow {
+      0%, 100% { box-shadow: 0 0 0 1px rgba(168, 85, 247, 0.5), 0 0 25px rgba(168, 85, 247, 0.35), 0 8px 20px rgba(0,0,0,0.5); }
+      50% { box-shadow: 0 0 0 1px rgba(232, 121, 249, 0.7), 0 0 40px rgba(232, 121, 249, 0.5), 0 8px 20px rgba(0,0,0,0.5); }
+    }
+    .eye-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: saturate(1.2) contrast(1.05);
+    }
+    .eye-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(168,85,247,0.15), transparent 60%);
+      pointer-events: none;
+    }
+
+    /* 3D Info Cube */
+    .info-cube {
+      position: relative;
+      width: 210px;
+      background: linear-gradient(145deg, rgba(40, 20, 70, 0.75), rgba(20, 10, 40, 0.85));
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 16px;
+      border: 1px solid var(--glass-border);
+      padding: 14px 16px;
+      box-shadow: 
+        var(--shadow-glow),
+        inset 0 1px 0 rgba(255,255,255,0.08),
+        0 10px 30px rgba(0,0,0,0.4);
+      transform-style: preserve-3d;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+    .info-cube::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: 17px;
+      background: linear-gradient(135deg, rgba(168,85,247,0.4), transparent 40%, transparent 60%, rgba(232,121,249,0.25));
+      z-index: -1;
+      opacity: 0.7;
+    }
+    .info-cube:hover {
+      transform: translateY(-4px) rotateX(2deg);
+      box-shadow: 
+        0 0 50px rgba(168, 85, 247, 0.4),
+        inset 0 1px 0 rgba(255,255,255,0.1),
+        0 15px 40px rgba(0,0,0,0.5);
+    }
+    .cube-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: var(--purple-bright);
+      margin-bottom: 10px;
+      text-align: center;
+      text-shadow: 0 0 12px rgba(168, 85, 247, 0.6);
+    }
+    .cube-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      padding: 4px 0;
+      border-bottom: 1px solid rgba(168, 85, 247, 0.12);
+    }
+    .cube-row:last-child { border-bottom: none; }
+    .cube-label {
+      color: var(--text-dim);
+      font-weight: 500;
+      letter-spacing: 0.5px;
+    }
+    .cube-value {
+      color: var(--text-main);
+      font-weight: 600;
+      font-family: 'Space Grotesk', sans-serif;
+      text-align: right;
+      max-width: 120px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .cube-value.live {
+      color: var(--purple-neon);
+      text-shadow: 0 0 8px rgba(232, 121, 249, 0.5);
+    }
+
+    /* ===== PANEL SECTION ===== */
+    .panel-section {
+      margin-top: 10px;
+    }
+    .panel-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .panel-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(168,85,247,0.3), rgba(124,58,237,0.2));
+      border: 1px solid rgba(168,85,247,0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      box-shadow: 0 0 20px rgba(168,85,247,0.2);
+    }
+    .panel-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: var(--text-main);
+    }
+    .panel-desc {
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-top: 2px;
+    }
+
+    /* Tools Grid */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    /* 3D Tool Card */
+    .tool-card {
+      position: relative;
+      background: linear-gradient(160deg, rgba(35, 18, 60, 0.7), rgba(18, 8, 35, 0.85));
+      border-radius: 18px;
+      border: 1px solid rgba(168, 85, 247, 0.25);
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+      transform-style: preserve-3d;
+      box-shadow: 
+        0 10px 30px rgba(0,0,0,0.35),
+        inset 0 1px 0 rgba(255,255,255,0.06);
+    }
+    .tool-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(168,85,247,0.15) 0%, transparent 50%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      z-index: 1;
+      pointer-events: none;
+    }
+    .tool-card::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at center, rgba(168,85,247,0.12) 0%, transparent 55%);
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      pointer-events: none;
+    }
+    .tool-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      border-color: rgba(168, 85, 247, 0.55);
+      box-shadow: 
+        0 20px 50px rgba(0,0,0,0.45),
+        0 0 40px rgba(168, 85, 247, 0.3),
+        inset 0 1px 0 rgba(255,255,255,0.1);
+    }
+    .tool-card:hover::before { opacity: 1; }
+    .tool-card:hover::after { opacity: 1; }
+
+    .tool-preview {
+      position: relative;
+      width: 100%;
+      height: 160px;
+      overflow: hidden;
+      background: #0a0512;
+    }
+    .tool-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      transition: transform 0.5s ease;
+      filter: brightness(0.9) contrast(1.05);
+    }
+    .tool-card:hover .tool-preview img {
+      transform: scale(1.06);
+    }
+    .preview-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(10,5,18,0.95) 0%, rgba(10,5,18,0.3) 40%, transparent 70%);
+      z-index: 2;
+    }
+    .tool-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 3;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(168, 85, 247, 0.85);
+      color: white;
+      backdrop-filter: blur(4px);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+
+    .tool-body {
+      padding: 14px 16px 18px;
+      position: relative;
+      z-index: 2;
+    }
+    .tool-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 4px;
+      letter-spacing: 0.3px;
+    }
+    .tool-tag {
+      font-size: 11px;
+      color: var(--text-dim);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tool-tag span {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--purple-glow);
+      box-shadow: 0 0 6px var(--purple-glow);
+    }
+
+    /* Light streak on cards */
+    .light-streak {
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+      transform: skewX(-20deg);
+      transition: left 0.7s ease;
+      z-index: 4;
+      pointer-events: none;
+    }
+    .tool-card:hover .light-streak {
+      left: 150%;
+    }
+
+    /* ===== MODAL ===== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 2, 10, 0.82);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+    }
+    .modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-cube {
+      width: 100%;
+      max-width: 420px;
+      background: linear-gradient(160deg, rgba(35, 18, 65, 0.95), rgba(15, 8, 30, 0.98));
+      border-radius: 22px;
+      border: 1px solid rgba(168, 85, 247, 0.4);
+      box-shadow: 
+        0 0 60px rgba(168, 85, 247, 0.35),
+        0 25px 60px rgba(0,0,0,0.6),
+        inset 0 1px 0 rgba(255,255,255,0.08);
+      overflow: hidden;
+      transform: scale(0.9) translateY(20px);
+      transition: transform 0.35s cubic-bezier(0.23, 1, 0.32, 1);
+      position: relative;
+    }
+    .modal-overlay.active .modal-cube {
+      transform: scale(1) translateY(0);
+    }
+    .modal-cube::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(168,85,247,0.7), transparent);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-bottom: 1px solid rgba(168, 85, 247, 0.15);
+    }
+    .modal-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: var(--purple-bright);
+    }
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: rgba(168, 85, 247, 0.15);
+      border: 1px solid rgba(168, 85, 247, 0.3);
+      color: var(--text-main);
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+    .modal-close:hover {
+      background: rgba(168, 85, 247, 0.35);
+      transform: rotate(90deg);
+    }
+
+    .modal-body {
+      padding: 20px;
+    }
+    .input-label {
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-bottom: 8px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+    }
+    .text-input {
+      width: 100%;
+      min-height: 100px;
+      background: rgba(10, 5, 20, 0.7);
+      border: 1px solid rgba(168, 85, 247, 0.3);
+      border-radius: 12px;
+      padding: 14px;
+      color: var(--text-main);
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      resize: vertical;
+      outline: none;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+    .text-input:focus {
+      border-color: var(--purple-glow);
+      box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.2);
+    }
+    .text-input::placeholder {
+      color: rgba(183, 148, 212, 0.5);
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .btn {
+      flex: 1;
+      padding: 13px 18px;
+      border-radius: 12px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      cursor: pointer;
+      border: none;
+      transition: all 0.25s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-create {
+      background: linear-gradient(135deg, #a855f7, #7c3aed);
+      color: white;
+      box-shadow: 0 4px 20px rgba(168, 85, 247, 0.4);
+    }
+    .btn-create:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(168, 85, 247, 0.55);
+      filter: brightness(1.1);
+    }
+    .btn-create:active { transform: translateY(0); }
+    .btn-secondary {
+      background: rgba(168, 85, 247, 0.12);
+      color: var(--purple-bright);
+      border: 1px solid rgba(168, 85, 247, 0.35);
+    }
+    .btn-secondary:hover {
+      background: rgba(168, 85, 247, 0.25);
+    }
+
+    /* Result view inside modal */
+    .result-view {
+      display: none;
+    }
+    .result-view.active {
+      display: block;
+    }
+    .editor-view.active {
+      display: block;
+    }
+    .editor-view {
+      display: none;
+    }
+
+    .result-preview-wrap {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(168, 85, 247, 0.25);
+      background: #0a0512;
+      margin-bottom: 16px;
+      max-height: 380px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .result-preview-wrap img {
+      max-width: 100%;
+      max-height: 380px;
+      display: block;
+    }
+
+    .hint {
+      font-size: 11px;
+      color: var(--text-dim);
+      margin-top: 10px;
+      line-height: 1.5;
+      opacity: 0.8;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      margin-top: 50px;
+      padding: 20px;
+      font-size: 11px;
+      color: var(--text-dim);
+      letter-spacing: 1px;
+      opacity: 0.6;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .cube-cluster {
+        width: 100%;
+        justify-content: flex-end;
+      }
+      .info-cube {
+        width: 180px;
+        padding: 12px;
+      }
+      .eye-wrap {
+        width: 58px;
+        height: 58px;
+      }
+      .tools-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .tool-preview {
+        height: 120px;
+      }
+      .tool-name {
+        font-size: 13px;
+      }
+    }
+    @media (max-width: 400px) {
+      .tools-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Loading spinner */
+    .spinner {
+      width: 22px;
+      height: 22px;
+      border: 2px solid rgba(255,255,255,0.2);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-gradient"></div>
+  <div class="noise"></div>
+  <div class="particles" id="particles"></div>
+
+  <div class="container">
+    <!-- TOP -->
+    <div class="top-bar">
+      <div class="brand-left">
+        <div class="version-badge">v1.5</div>
+        <h1 class="main-title">𝗣𝗟𝗣 𝗔𝗖𝗘𝗟 𝗧𝗢𝗢𝗟𝗦</h1>
+        <p class="subtitle">Multi-purpose random tools • Aesthetic edition</p>
+      </div>
+
+      <div class="cube-cluster">
+        <div class="eye-wrap">
+          <img src="https://files.catbox.moe/armupe.jpeg" alt="eye" loading="eager">
+          <div class="eye-overlay"></div>
+        </div>
+        <div class="info-cube">
+          <div class="cube-title">𝗣𝗟𝗣 𝗔𝗖𝗘𝗟 𝗧𝗢𝗢𝗟𝗦</div>
+          <div class="cube-row">
+            <span class="cube-label">REGION</span>
+            <span class="cube-value" id="regionVal">—</span>
+          </div>
+          <div class="cube-row">
+            <span class="cube-label">CUACA</span>
+            <span class="cube-value" id="weatherVal">—</span>
+          </div>
+          <div class="cube-row">
+            <span class="cube-label">WAKTU</span>
+            <span class="cube-value live" id="timeVal">—</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL 1 -->
+    <div class="panel-section">
+      <div class="panel-header">
+        <div class="panel-icon">💬</div>
+        <div>
+          <div class="panel-title">PANEL 1 • KATA KATA</div>
+          <div class="panel-desc">Berbagai mentahan kata-kata siap edit & download</div>
+        </div>
+      </div>
+
+      <div class="tools-grid">
+        <!-- Tool 1: iPhone -->
+        <div class="tool-card" data-tool="iphone" onclick="openTool('iphone')">
+          <div class="light-streak"></div>
+          <div class="tool-preview">
+            <img src="https://files.catbox.moe/951tdu.jpg" alt="iPhone">
+            <div class="preview-overlay"></div>
+            <div class="tool-badge">IPHONE</div>
+          </div>
+          <div class="tool-body">
+            <div class="tool-name">KATA KATA IPHONE</div>
+            <div class="tool-tag"><span></span> WhatsApp style • iOS emoji</div>
+          </div>
+        </div>
+
+        <!-- Tool 2: Brat -->
+        <div class="tool-card" data-tool="brat" onclick="openTool('brat')">
+          <div class="light-streak"></div>
+          <div class="tool-preview">
+            <img src="https://files.catbox.moe/ndxcwb.jpeg" alt="Brat">
+            <div class="preview-overlay"></div>
+            <div class="tool-badge">BRAT</div>
+          </div>
+          <div class="tool-body">
+            <div class="tool-name">BRAT</div>
+            <div class="tool-tag"><span></span> Minimal text • Bold style</div>
+          </div>
+        </div>
+
+        <!-- Tool 3: Nokia -->
+        <div class="tool-card" data-tool="nokia" onclick="openTool('nokia')">
+          <div class="light-streak"></div>
+          <div class="tool-preview">
+            <img src="https://files.catbox.moe/urpue4.jpeg" alt="Nokia">
+            <div class="preview-overlay"></div>
+            <div class="tool-badge">NOKIA</div>
+          </div>
+          <div class="tool-body">
+            <div class="tool-name">NOKIA</div>
+            <div class="tool-tag"><span></span> Classic SMS • Retro</div>
+          </div>
+        </div>
+
+        <!-- Tool 4: Instagram -->
+        <div class="tool-card" data-tool="instagram" onclick="openTool('instagram')">
+          <div class="light-streak"></div>
+          <div class="tool-preview">
+            <img src="https://files.catbox.moe/r7zrah.jpeg" alt="Instagram">
+            <div class="preview-overlay"></div>
+            <div class="tool-badge">IG</div>
+          </div>
+          <div class="tool-body">
+            <div class="tool-name">INSTAGRAM</div>
+            <div class="tool-tag"><span></span> DM reply • iOS emoji</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">PLP ACEL TOOLS v1.5 • Made with 💜</div>
+  </div>
+
+  <!-- MODAL -->
+  <div class="modal-overlay" id="modal">
+    <div class="modal-cube">
+      <div class="modal-header">
+        <div class="modal-title" id="modalTitle">EDIT KATA KATA</div>
+        <button class="modal-close" onclick="closeModal()">×</button>
+      </div>
+      <div class="modal-body">
+        <!-- Editor View -->
+        <div class="editor-view active" id="editorView">
+          <div class="input-label">Masukkan teks / kata-kata kamu</div>
+          <textarea class="text-input" id="textInput" placeholder="Tulis di sini... (bisa pake emoji iPhone 📱😂🙏)"></textarea>
+          <p class="hint" id="hintText">Gunakan enter untuk baris baru. Hasil akan menyesuaikan layout template.</p>
+          <div class="btn-row">
+            <button class="btn btn-create" id="btnCreate" onclick="createResult()">
+              <span>CREATE</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Result View -->
+        <div class="result-view" id="resultView">
+          <div class="result-preview-wrap">
+            <img id="resultImg" alt="Hasil">
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-create" onclick="downloadResult()">DOWNLOAD</button>
+            <button class="btn btn-secondary" onclick="backToEdit()">EDIT</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ========== PARTICLES ==========
+    (function createParticles() {
+      const container = document.getElementById('particles');
+      for (let i = 0; i < 28; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        p.style.left = Math.random() * 100 + '%';
+        p.style.animationDuration = (8 + Math.random() * 14) + 's';
+        p.style.animationDelay = (Math.random() * 10) + 's';
+        p.style.width = p.style.height = (1.5 + Math.random() * 2.5) + 'px';
+        container.appendChild(p);
+      }
+    })();
+
+    // ========== TIME / REGION / WEATHER ==========
+    function getTimezoneLabel() {
+      const offset = -new Date().getTimezoneOffset() / 60;
+      // Indonesia approx
+      if (offset === 7) return { zone: 'WIB', region: 'Jawa / Sumatera' };
+      if (offset === 8) return { zone: 'WITA', region: 'Bali / Kalimantan / Sulawesi' };
+      if (offset === 9) return { zone: 'WIT', region: 'Papua / Maluku' };
+      // fallback
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+      if (tz.includes('Jakarta') || tz.includes('Asia/Jakarta')) return { zone: 'WIB', region: 'Indonesia (WIB)' };
+      if (tz.includes('Makassar') || tz.includes('Asia/Makassar')) return { zone: 'WITA', region: 'Indonesia (WITA)' };
+      if (tz.includes('Jayapura') || tz.includes('Asia/Jayapura')) return { zone: 'WIT', region: 'Indonesia (WIT)' };
+      return { zone: 'LOCAL', region: tz.split('/').pop() || 'Unknown' };
+    }
+
+    function updateTime() {
+      const now = new Date();
+      const { zone } = getTimezoneLabel();
+      const h = String(now.getHours()).padStart(2, '0');
+      const m = String(now.getMinutes()).padStart(2, '0');
+      const s = String(now.getSeconds()).padStart(2, '0');
+      document.getElementById('timeVal').textContent = `${h}:${m}:${s} ${zone}`;
+    }
+
+    function initInfoCube() {
+      const { zone, region } = getTimezoneLabel();
+      document.getElementById('regionVal').textContent = region;
+      updateTime();
+      setInterval(updateTime, 1000);
+
+      // Simple weather via open-meteo (no key needed) - try Jakarta as default
+      // Use approximate lat/lon based on zone
+      let lat = -6.2, lon = 106.8; // Jakarta WIB
+      if (zone === 'WITA') { lat = -5.1; lon = 119.4; } // Makassar
+      if (zone === 'WIT') { lat = -2.5; lon = 140.7; } // Jayapura
+
+      fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code&timezone=auto`)
+        .then(r => r.json())
+        .then(data => {
+          if (data && data.current) {
+            const temp = Math.round(data.current.temperature_2m);
+            const code = data.current.weather_code;
+            const weatherMap = {
+              0: 'Cerah ☀️', 1: 'Cerah 🌤️', 2: 'Berawan ⛅', 3: 'Mendung ☁️',
+              45: 'Berkabut 🌫️', 48: 'Berkabut 🌫️',
+              51: 'Gerimis 🌧️', 53: 'Gerimis 🌧️', 55: 'Gerimis 🌧️',
+              61: 'Hujan 🌧️', 63: 'Hujan 🌧️', 65: 'Hujan Lebat 🌧️',
+              80: 'Hujan 🌦️', 81: 'Hujan 🌦️', 82: 'Hujan Lebat 🌦️',
+              95: 'Badai ⛈️'
+            };
+            const w = weatherMap[code] || '—';
+            document.getElementById('weatherVal').textContent = `${temp}°C ${w}`;
+          }
+        })
+        .catch(() => {
+          document.getElementById('weatherVal').textContent = '—';
+        });
+    }
+    initInfoCube();
+
+    // ========== TOOLS LOGIC ==========
+    const tools = {
+      iphone: {
+        name: 'KATA KATA IPHONE',
+        img: 'https://files.catbox.moe/951tdu.jpg',
+        placeholder: 'Contoh: sadar diri muka lu tuh jelek',
+        hint: 'Teks akan muncul di bubble chat WhatsApp. Gunakan emoji iOS.'
+      },
+      brat: {
+        name: 'BRAT',
+        img: 'https://files.catbox.moe/ndxcwb.jpeg',
+        placeholder: 'Contoh: Ppl who think everything is cringe are so boring',
+        hint: 'Teks bold hitam di background putih. Enter = baris baru.'
+      },
+      nokia: {
+        name: 'NOKIA',
+        img: 'https://files.catbox.moe/urpue4.jpeg',
+        placeholder: 'Contoh: Sebentar galau, sebentar happy...',
+        hint: 'Style SMS Nokia klasik. Cocok teks pendek-menengah.'
+      },
+      instagram: {
+        name: 'INSTAGRAM',
+        img: 'https://files.catbox.moe/r7zrah.jpeg',
+        placeholder: 'Contoh: hi haters',
+        hint: 'Teks di bubble reply Instagram. Support emoji iPhone.'
+      }
+    };
+
+    let currentTool = null;
+    let resultDataUrl = null;
+
+    function openTool(id) {
+      currentTool = id;
+      const t = tools[id];
+      document.getElementById('modalTitle').textContent = t.name;
+      document.getElementById('textInput').value = '';
+      document.getElementById('textInput').placeholder = t.placeholder;
+      document.getElementById('hintText').textContent = t.hint;
+      document.getElementById('editorView').classList.add('active');
+      document.getElementById('resultView').classList.remove('active');
+      document.getElementById('modal').classList.add('active');
+      document.getElementById('textInput').focus();
+    }
+
+    function closeModal() {
+      document.getElementById('modal').classList.remove('active');
+      currentTool = null;
+      resultDataUrl = null;
+    }
+
+    function backToEdit() {
+      document.getElementById('editorView').classList.add('active');
+      document.getElementById('resultView').classList.remove('active');
+    }
+
+    // Close on overlay click
+    document.getElementById('modal').addEventListener('click', (e) => {
+      if (e.target.id === 'modal') closeModal();
+    });
+
+    // ========== CREATE RESULT (Canvas) ==========
+    async function createResult() {
+      const text = document.getElementById('textInput').value.trim();
+      if (!text) {
+        document.getElementById('textInput').focus();
+        return;
+      }
+
+      const btn = document.getElementById('btnCreate');
+      btn.innerHTML = '<div class="spinner"></div>';
+      btn.disabled = true;
+
+      try {
+        const dataUrl = await generateImage(currentTool, text);
+        resultDataUrl = dataUrl;
+        document.getElementById('resultImg').src = dataUrl;
+        document.getElementById('editorView').classList.remove('active');
+        document.getElementById('resultView').classList.add('active');
+      } catch (err) {
+        console.error(err);
+        alert('Gagal generate. Coba refresh halaman.');
+      } finally {
+        btn.innerHTML = '<span>CREATE</span>';
+        btn.disabled = false;
+      }
+    }
+
+    function loadImage(src) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => resolve(img);
+        img.onerror = reject;
+        img.src = src;
+      });
+    }
+
+    async function generateImage(toolId, text) {
+      const img = await loadImage(tools[toolId].img);
+      const canvas = document.createElement('canvas');
+      canvas.width = img.naturalWidth;
+      canvas.height = img.naturalHeight;
+      const ctx = canvas.getContext('2d');
+
+      // Draw original
+      ctx.drawImage(img, 0, 0);
+
+      // Draw text based on tool
+      if (toolId === 'iphone') {
+        drawIphoneText(ctx, canvas, text);
+      } else if (toolId === 'brat') {
+        drawBratText(ctx, canvas, text);
+      } else if (toolId === 'nokia') {
+        drawNokiaText(ctx, canvas, text);
+      } else if (toolId === 'instagram') {
+        drawIgText(ctx, canvas, text);
+      }
+
+      return canvas.toDataURL('image/jpeg', 0.92);
+    }
+
+    // --- DRAW HELPERS ---
+    function wrapText(ctx, text, maxWidth) {
+      const lines = [];
+      const paragraphs = text.split('\n');
+      for (const para of paragraphs) {
+        if (!para) { lines.push(''); continue; }
+        const words = para.split(' ');
+        let line = '';
+        for (const word of words) {
+          const test = line + (line ? ' ' : '') + word;
+          if (ctx.measureText(test).width > maxWidth && line) {
+            lines.push(line);
+            line = word;
+          } else {
+            line = test;
+          }
+        }
+        if (line) lines.push(line);
+      }
+      return lines;
+    }
+
+    function drawIphoneText(ctx, canvas, text) {
+      // Approximate bubble position from template (720x1255)
+      // Original text is around y ~ 820-880, leftish
+      const maxW = 380;
+      const startX = 48;
+      let startY = 845;
+      const fontSize = 26;
+      const lineH = 34;
+
+      ctx.font = `500 ${fontSize}px -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif`;
+      ctx.fillStyle = '#ffffff';
+      ctx.textBaseline = 'top';
+
+      // Cover original text area with dark rounded rect (to erase old text)
+      ctx.fillStyle = '#1c1c1e'; // approx dark bubble
+      roundRect(ctx, 36, 820, 420, 90, 18);
+      ctx.fill();
+
+      // redraw text
+      ctx.fillStyle = '#ffffff';
+      const lines = wrapText(ctx, text, maxW);
+      // limit lines
+      const maxLines = 3;
+      const displayLines = lines.slice(0, maxLines);
+      displayLines.forEach((line, i) => {
+        ctx.fillText(line, startX, startY + i * lineH);
+      });
+
+      // small time
+      ctx.font = `400 18px -apple-system, sans-serif`;
+      ctx.fillStyle = 'rgba(255,255,255,0.45)';
+      ctx.fillText('22.42', 430, 870);
+    }
+
+    function drawBratText(ctx, canvas, text) {
+      // White bg already, large centered bold black text
+      const w = canvas.width;
+      const h = canvas.height;
+
+      // clear center area a bit
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, w, h);
+
+      const fontSize = 52;
+      ctx.font = `700 ${fontSize}px "Helvetica Neue", Arial, sans-serif`;
+      ctx.fillStyle = '#000000';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      const maxW = w * 0.82;
+      const lines = wrapText(ctx, text, maxW);
+      const lineH = fontSize * 1.25;
+      const totalH = lines.length * lineH;
+      let startY = (h - totalH) / 2 + lineH / 2;
+
+      lines.forEach((line, i) => {
+        ctx.fillText(line, w / 2, startY + i * lineH);
+      });
+    }
+
+    function drawNokiaText(ctx, canvas, text) {
+      // Nokia screen area roughly 735x900
+      // Text area is light blue-ish screen
+      const maxW = 520;
+      const startX = 70;
+      let startY = 280;
+      const fontSize = 32;
+      const lineH = 42;
+
+      // Cover old text
+      ctx.fillStyle = '#c8d4e0'; // approximate screen color
+      ctx.fillRect(40, 220, 655, 420);
+
+      ctx.font = `400 ${fontSize}px "Courier New", Courier, monospace`;
+      ctx.fillStyle = '#1a2a3a';
+      ctx.textBaseline = 'top';
+      ctx.textAlign = 'left';
+
+      const lines = wrapText(ctx, text, maxW);
+      const maxLines = 7;
+      lines.slice(0, maxLines).forEach((line, i) => {
+        ctx.fillText(line, startX, startY + i * lineH);
+      });
+
+      // small "Dari:" remain-ish
+      ctx.font = `400 28px "Courier New", monospace`;
+      ctx.fillStyle = '#3a4a5a';
+      ctx.fillText('Dari:', startX, 620);
+      ctx.fillText('Pak Eko', startX, 660);
+    }
+
+    function drawIgText(ctx, canvas, text) {
+      // IG reply bubble roughly around center lower
+      // 736x1308
+      const maxW = 280;
+      const startX = 200;
+      let startY = 620;
+      const fontSize = 26;
+      const lineH = 34;
+
+      // Cover original bubble text area
+      ctx.fillStyle = '#262626';
+      roundRect(ctx, 175, 590, 320, 100, 22);
+      ctx.fill();
+
+      ctx.font = `500 ${fontSize}px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`;
+      ctx.fillStyle = '#ffffff';
+      ctx.textBaseline = 'top';
+      ctx.textAlign = 'left';
+
+      const lines = wrapText(ctx, text, maxW);
+      lines.slice(0, 2).forEach((line, i) => {
+        ctx.fillText(line, startX, startY + i * lineH);
+      });
+    }
+
+    function roundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    }
+
+    function downloadResult() {
+      if (!resultDataUrl) return;
+      const a = document.createElement('a');
+      a.href = resultDataUrl;
+      a.download = `plp-acel-${currentTool}-${Date.now()}.jpg`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    // ESC close
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+  </script>
+</body>
+</html>
